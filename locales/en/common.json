@@ -1,0 +1,15 @@
+{
+  "appName": "Vibe Chart - DCA Strategy Simulator",
+  "appDescription": "Simulate and optimize Dollar Cost Averaging strategies with historical data",
+  "home": "Home",
+  "datasets": "Datasets",
+  "simulation": "Simulation",
+  "optimization": "Optimization",
+  "compare": "Compare",
+  "visualizer": "Visualizer",
+  "settings": "Settings",
+  "language": "Language",
+  "theme": "Theme",
+  "dark": "Dark",
+  "light": "Light"
+}

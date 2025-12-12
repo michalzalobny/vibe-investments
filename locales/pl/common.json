@@ -1,0 +1,15 @@
+{
+  "appName": "Vibe Chart - Symulator Strategii DCA",
+  "appDescription": "Symuluj i optymalizuj strategie uśredniania kosztów w czasie z danymi historycznymi",
+  "home": "Strona główna",
+  "datasets": "Zbiory danych",
+  "simulation": "Symulacja",
+  "optimization": "Optymalizacja",
+  "compare": "Porównaj",
+  "visualizer": "Wizualizer",
+  "settings": "Ustawienia",
+  "language": "Język",
+  "theme": "Motyw",
+  "dark": "Ciemny",
+  "light": "Jasny"
+}
