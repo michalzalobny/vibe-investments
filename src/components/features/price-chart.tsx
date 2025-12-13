@@ -96,12 +96,12 @@ export function PriceChart({ data, operations, title }: PriceChartProps) {
               />
               <Tooltip
                 labelFormatter={(timestamp) => formatTimestamp(Number(timestamp))}
-                formatter={(value: any, name: string, props: any) => {
+                formatter={(value: any, name: string) => {
                   if (name === 'price') return [formatPrice(Number(value)), 'Price'];
                   if (name === 'fiatSpent') return [`$${Number(value).toFixed(2)}`, 'Amount'];
                   return [value, name];
                 }}
-                content={({ active, payload, label }) => {
+                content={({ active, payload }) => {
                   if (active && payload && payload.length > 0) {
                     const data = payload[0].payload;
                     return (

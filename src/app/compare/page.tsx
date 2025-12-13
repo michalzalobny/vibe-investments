@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useSimulationStore } from '@/store/simulation';
 import { runSimulation } from '@/lib/simulation-engine';
 import { PriceChart } from '@/components/features/price-chart';

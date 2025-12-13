@@ -9,12 +9,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-const INTERVAL_OPTIONS = [
-  { value: String(24 * 60 * 60 * 1000), label: '1 Day' },
-  { value: String(7 * 24 * 60 * 60 * 1000), label: '7 Days' },
-  { value: String(30 * 24 * 60 * 60 * 1000), label: '30 Days' },
-  { value: String(60 * 24 * 60 * 60 * 1000), label: '60 Days' },
-];
 
 export default function OptimizationPage() {
   const { datasets, updateParams } = useSimulationStore();

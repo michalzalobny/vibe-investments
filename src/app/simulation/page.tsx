@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { SimulationParams, SimulationResult } from '@/types/simulation';
+import { SimulationParams } from '@/types/simulation';
 
 const INTERVAL_OPTIONS = [
   { value: String(60 * 60 * 1000), label: '1 Hour' },

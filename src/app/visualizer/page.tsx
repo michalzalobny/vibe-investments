@@ -29,20 +29,9 @@ export default function VisualizerPage() {
     alert(`Export to ${format.toUpperCase()} - Feature coming soon!`);
   };
 
-  const calculateMovingAverage = (data: any[], window: number) => {
-    return data.map((point, index) => {
-      if (index < window - 1) return { ...point, ma: null };
-      
-      const sum = data.slice(index - window + 1, index + 1)
-        .reduce((acc, p) => acc + p.price, 0);
-      
-      return { ...point, ma: sum / window };
-    });
-  };
+  // calculateMovingAverage function removed since it's not used
 
-  const chartData = showMovingAverage 
-    ? calculateMovingAverage(filteredData, movingAverageDays)
-    : filteredData;
+  // chartData calculation removed since it's not used
 
   return (
     <div className="container mx-auto px-4 py-8">

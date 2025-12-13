@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
 import { SimulationParams, SimulationResult, Dataset } from '@/types/simulation';
 
 interface SimulationState {
@@ -31,7 +31,7 @@ const defaultParams: Partial<SimulationParams> = {
 
 export const useSimulationStore = create<SimulationState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       datasets: [],
       currentParams: defaultParams,
       currentResult: null,

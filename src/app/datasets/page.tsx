@@ -10,7 +10,7 @@ import { Dataset } from '@/types/simulation';
 
 export default function DatasetsPage() {
   const { datasets, addDataset, removeDataset, setDatasets } = useSimulationStore();
-  const [uploadFile, setUploadFile] = useState<File | null>(null);
+  const [, setUploadFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
