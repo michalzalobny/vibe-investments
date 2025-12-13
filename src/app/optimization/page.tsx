@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { oneMonth } from '@/lib/time-constants';
 
 
 export default function OptimizationPage() {
@@ -16,8 +17,8 @@ export default function OptimizationPage() {
   const [selectedDataset, setSelectedDataset] = useState<string>('');
   const [period, setPeriod] = useState<{ start: number; end: number } | null>(null);
   const [optimizationParams, setOptimizationParams] = useState({
-    buyIntervalsMs: [30 * 24 * 60 * 60 * 1000],
-    lookBacksMs: [30 * 24 * 60 * 60 * 1000],
+    buyIntervalsMs: [oneMonth()],
+    lookBacksMs: [oneMonth()],
     dipMultipliers: [1, 2, 4],
     riseMultipliers: [0, 2, 4],
     dipThresholdPercents: [10, 20, 30],

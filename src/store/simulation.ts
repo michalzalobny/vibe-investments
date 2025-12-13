@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { SimulationParams, SimulationResult, Dataset } from '@/types/simulation';
+import { oneMonth } from '@/lib/time-constants';
 
 interface SimulationState {
   datasets: Dataset[];
@@ -19,8 +20,8 @@ interface SimulationState {
 
 const defaultParams: Partial<SimulationParams> = {
   baseBuyAmount: 100,
-  buyIntervalMs: 30 * 24 * 60 * 60 * 1000, // 30 days
-  lookBackMs: 30 * 24 * 60 * 60 * 1000, // 30 days
+  buyIntervalMs: oneMonth(), // 30 days
+  lookBackMs: oneMonth(), // 30 days
   dipMultiplier: 2,
   riseMultiplier: 2,
   dipThresholdPercent: 20,

@@ -1,4 +1,5 @@
 import { PricePoint, Period, SimulationParams, SimulationResult, SimulationOperation } from '@/types/simulation';
+import { oneMonth } from '@/lib/time-constants';
 
 // Import the existing engine utilities
 function avg(arr: number[]): number {
@@ -24,8 +25,8 @@ export function runSimulation(
   const {
     period,
     baseBuyAmount = 100,
-    buyIntervalMs = 30 * 24 * 60 * 60 * 1000,
-    lookBackMs = 30 * 24 * 60 * 60 * 1000,
+    buyIntervalMs = oneMonth(),
+    lookBackMs = oneMonth(),
     dipMultiplier = 2,
     riseMultiplier = 2,
     dipThresholdPercent = 20,

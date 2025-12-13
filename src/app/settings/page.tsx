@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useState } from "react";
+import { oneMonth } from "@/lib/time-constants";
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
@@ -20,8 +21,8 @@ export default function SettingsPage() {
 
   const [defaultParams, setDefaultParams] = useState({
     baseBuyAmount: currentParams.baseBuyAmount || 100,
-    buyIntervalMs: currentParams.buyIntervalMs || 30 * 24 * 60 * 60 * 1000,
-    lookBackMs: currentParams.lookBackMs || 30 * 24 * 60 * 60 * 1000,
+    buyIntervalMs: currentParams.buyIntervalMs || oneMonth(),
+    lookBackMs: currentParams.lookBackMs || oneMonth(),
     dipMultiplier: currentParams.dipMultiplier || 2,
     riseMultiplier: currentParams.riseMultiplier || 2,
     dipThresholdPercent: currentParams.dipThresholdPercent || 20,
@@ -38,8 +39,8 @@ export default function SettingsPage() {
   const handleResetDefaults = () => {
     const resetParams = {
       baseBuyAmount: 100,
-      buyIntervalMs: 30 * 24 * 60 * 60 * 1000,
-      lookBackMs: 30 * 24 * 60 * 60 * 1000,
+      buyIntervalMs: oneMonth(),
+      lookBackMs: oneMonth(),
       dipMultiplier: 2,
       riseMultiplier: 2,
       dipThresholdPercent: 20,

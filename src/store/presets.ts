@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { StrategyPreset, PresetTemplate } from '@/types/preset';
+import { oneWeek, twoWeeks, threeWeeks, oneMonth, sixtyDays } from '@/lib/time-constants';
 
 interface PresetState {
   presets: StrategyPreset[];
@@ -26,8 +27,8 @@ const builtInTemplates: PresetTemplate[] = [
     isBuiltIn: true,
     parameters: {
       baseBuyAmount: 100,
-      buyIntervalMs: 30 * 24 * 60 * 60 * 1000, // 30 days
-      lookBackMs: 60 * 24 * 60 * 60 * 1000, // 60 days
+      buyIntervalMs: oneMonth(), // 30 days
+      lookBackMs: sixtyDays(), // 60 days
       dipMultiplier: 1.5,
       riseMultiplier: 1,
       dipThresholdPercent: 15,
@@ -44,8 +45,8 @@ const builtInTemplates: PresetTemplate[] = [
     isBuiltIn: true,
     parameters: {
       baseBuyAmount: 100,
-      buyIntervalMs: 7 * 24 * 60 * 60 * 1000, // 7 days
-      lookBackMs: 30 * 24 * 60 * 60 * 1000, // 30 days
+      buyIntervalMs: oneWeek(), // 7 days
+      lookBackMs: oneMonth(), // 30 days
       dipMultiplier: 4,
       riseMultiplier: 3,
       dipThresholdPercent: 10,
@@ -62,8 +63,8 @@ const builtInTemplates: PresetTemplate[] = [
     isBuiltIn: true,
     parameters: {
       baseBuyAmount: 100,
-      buyIntervalMs: 14 * 24 * 60 * 60 * 1000, // 14 days
-      lookBackMs: 30 * 24 * 60 * 60 * 1000, // 30 days
+      buyIntervalMs: twoWeeks(), // 14 days
+      lookBackMs: oneMonth(), // 30 days
       dipMultiplier: 2.5,
       riseMultiplier: 2,
       dipThresholdPercent: 20,
@@ -80,8 +81,8 @@ const builtInTemplates: PresetTemplate[] = [
     isBuiltIn: true,
     parameters: {
       baseBuyAmount: 50,
-      buyIntervalMs: 7 * 24 * 60 * 60 * 1000, // 7 days
-      lookBackMs: 21 * 24 * 60 * 60 * 1000, // 21 days
+      buyIntervalMs: oneWeek(), // 7 days
+      lookBackMs: threeWeeks(), // 21 days
       dipMultiplier: 2,
       riseMultiplier: 1.5,
       dipThresholdPercent: 25,

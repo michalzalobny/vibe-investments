@@ -28,14 +28,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SimulationParams } from "@/types/simulation";
-
-const INTERVAL_OPTIONS = [
-  { value: String(60 * 60 * 1000), label: "1 Hour" },
-  { value: String(24 * 60 * 60 * 1000), label: "1 Day" },
-  { value: String(7 * 24 * 60 * 60 * 1000), label: "7 Days" },
-  { value: String(30 * 24 * 60 * 60 * 1000), label: "30 Days" },
-  { value: String(60 * 24 * 60 * 60 * 1000), label: "60 Days" },
-];
+import { INTERVAL_OPTIONS } from "@/lib/time-constants";
 
 export default function SimulationPage() {
   const {

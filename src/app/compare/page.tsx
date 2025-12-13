@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { SimulationParams, SimulationResult } from '@/types/simulation';
+import { oneMonth } from '@/lib/time-constants';
 
 interface ComparisonStrategy {
   id: string;
@@ -44,8 +45,8 @@ export default function ComparePage() {
         dataset: selectedDataset,
         period,
         baseBuyAmount: 100,
-        buyIntervalMs: 30 * 24 * 60 * 60 * 1000,
-        lookBackMs: 30 * 24 * 60 * 60 * 1000,
+        buyIntervalMs: oneMonth(),
+        lookBackMs: oneMonth(),
         dipMultiplier: 2,
         riseMultiplier: 2,
         dipThresholdPercent: 20,
