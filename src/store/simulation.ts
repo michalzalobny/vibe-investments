@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
 import { SimulationParams, SimulationResult, Dataset } from '@/types/simulation';
 import { oneMonth } from '@/lib/time-constants';
 
@@ -30,9 +29,8 @@ const defaultParams: Partial<SimulationParams> = {
   sellMaximumPortfolioPercent: 1,
 };
 
-export const useSimulationStore = create<SimulationState>()(
-  persist(
-    (set) => ({
+export const useSimulationStore = create<SimulationState>()
+((set) => ({
       datasets: [],
       currentParams: defaultParams,
       currentResult: null,
@@ -58,13 +56,4 @@ export const useSimulationStore = create<SimulationState>()(
       setResult: (result) => set({ currentResult: result }),
       
       setIsRunning: (isRunning) => set({ isRunning }),
-    }),
-    {
-      name: 'simulation-store',
-      partialize: (state) => ({
-        datasets: state.datasets,
-        currentParams: state.currentParams,
-      }),
-    }
-  )
-);
+}));

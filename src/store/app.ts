@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
 
 interface AppState {
   theme: 'light' | 'dark';
@@ -9,9 +8,8 @@ interface AppState {
   toggleTheme: () => void;
 }
 
-export const useAppStore = create<AppState>()(
-  persist(
-    (set) => ({
+export const useAppStore = create<AppState>()
+((set) => ({
       theme: 'light',
       
       setTheme: (theme) => set({ theme }),
@@ -19,9 +17,4 @@ export const useAppStore = create<AppState>()(
         set((state) => ({ 
           theme: state.theme === 'light' ? 'dark' : 'light' 
         })),
-    }),
-    {
-      name: 'app-store',
-    }
-  )
-);
+}));

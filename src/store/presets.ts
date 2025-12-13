@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
 import { StrategyPreset, PresetTemplate } from '@/types/preset';
 import { oneWeek, twoWeeks, threeWeeks, oneMonth, sixtyDays } from '@/lib/time-constants';
 
@@ -93,9 +92,8 @@ const builtInTemplates: PresetTemplate[] = [
   },
 ];
 
-export const usePresetStore = create<PresetState>()(
-  persist(
-    (set, get) => ({
+export const usePresetStore = create<PresetState>()
+((set, get) => ({
       presets: [],
       templates: builtInTemplates,
       
@@ -142,12 +140,4 @@ export const usePresetStore = create<PresetState>()(
           category === 'all' || template.category === category
         );
       },
-    }),
-    {
-      name: 'preset-store',
-      partialize: (state) => ({
-        presets: state.presets,
-      }),
-    }
-  )
-);
+}));
