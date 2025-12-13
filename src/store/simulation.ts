@@ -30,7 +30,7 @@ const defaultParams: Partial<SimulationParams> = {
   dipMultiplier: 2,
   riseMultiplier: 2,
   dipThresholdPercent: 20,
-  dipExtraMultiple: 20,
+  dipExtraMultiple: 4,
   allowSelling: false,
   sellMaximumPortfolioPercent: 1,
   period: getDefaultPeriod(),
