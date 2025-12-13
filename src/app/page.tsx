@@ -50,9 +50,6 @@ export default function HomePage() {
 
         <div className="flex flex-wrap justify-center gap-4">
           <Button asChild variant="secondary">
-            <Link href="/compare">Compare Strategies</Link>
-          </Button>
-          <Button asChild variant="secondary">
             <Link href="/visualizer">Data Visualizer</Link>
           </Button>
           <Button asChild variant="secondary">

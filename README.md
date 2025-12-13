@@ -138,14 +138,7 @@ npm start
 - Run optimization to find best-performing strategies
 - Apply optimal parameters to simulations
 
-### 4. Strategy Comparison
-
-- Use "Compare" page to test multiple strategies
-- Configure different parameter sets
-- View side-by-side performance comparison
-- Analyze results in interactive charts
-
-### 5. Data Visualization
+### 4. Data Visualization
 
 - Access "Visualizer" page for raw data analysis
 - View price charts with moving averages

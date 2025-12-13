@@ -13,7 +13,6 @@ const navigation = [
   { name: "Datasets", href: "/datasets" },
   { name: "Simulation", href: "/simulation" },
   { name: "Optimization", href: "/optimization" },
-  { name: "Compare", href: "/compare" },
   { name: "Visualizer", href: "/visualizer" },
   { name: "Settings", href: "/settings" },
 ];
