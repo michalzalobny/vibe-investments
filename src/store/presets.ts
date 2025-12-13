@@ -1,17 +1,23 @@
-import { create } from 'zustand';
-import { StrategyPreset, PresetTemplate } from '@/types/preset';
-import { oneWeek, twoWeeks, threeWeeks, oneMonth, sixtyDays } from '@/lib/time-constants';
+import { create } from "zustand";
+import { StrategyPreset, PresetTemplate } from "@/types/preset";
+import {
+  oneWeek,
+  twoWeeks,
+  threeWeeks,
+  oneMonth,
+  sixtyDays,
+} from "@/lib/constants/time-constants";
 
 interface PresetState {
   presets: StrategyPreset[];
   templates: PresetTemplate[];
-  
+
   // Actions
-  addPreset: (preset: Omit<StrategyPreset, 'id' | 'createdAt'>) => void;
+  addPreset: (preset: Omit<StrategyPreset, "id" | "createdAt">) => void;
   updatePreset: (id: string, updates: Partial<StrategyPreset>) => void;
   removePreset: (id: string) => void;
   getPresetById: (id: string) => StrategyPreset | undefined;
-  
+
   // Template actions
   initializeTemplates: () => void;
   getTemplatesByCategory: (category: string) => PresetTemplate[];
@@ -19,10 +25,10 @@ interface PresetState {
 
 const builtInTemplates: PresetTemplate[] = [
   {
-    id: 'conservative-dca',
-    name: 'Conservative DCA',
-    description: 'Low-risk strategy with minimal dip buying and no selling',
-    category: 'conservative',
+    id: "conservative-dca",
+    name: "Conservative DCA",
+    description: "Low-risk strategy with minimal dip buying and no selling",
+    category: "conservative",
     isBuiltIn: true,
     parameters: {
       baseBuyAmount: 100,
@@ -37,10 +43,11 @@ const builtInTemplates: PresetTemplate[] = [
     },
   },
   {
-    id: 'aggressive-dip',
-    name: 'Aggressive DIP Hunter',
-    description: 'High-risk strategy that aggressively buys dips and sells on rises',
-    category: 'aggressive',
+    id: "aggressive-dip",
+    name: "Aggressive DIP Hunter",
+    description:
+      "High-risk strategy that aggressively buys dips and sells on rises",
+    category: "aggressive",
     isBuiltIn: true,
     parameters: {
       baseBuyAmount: 100,
@@ -55,10 +62,10 @@ const builtInTemplates: PresetTemplate[] = [
     },
   },
   {
-    id: 'balanced-strategy',
-    name: 'Balanced Strategy',
-    description: 'Moderate approach balancing opportunity and risk',
-    category: 'balanced',
+    id: "balanced-strategy",
+    name: "Balanced Strategy",
+    description: "Moderate approach balancing opportunity and risk",
+    category: "balanced",
     isBuiltIn: true,
     parameters: {
       baseBuyAmount: 100,
@@ -73,10 +80,10 @@ const builtInTemplates: PresetTemplate[] = [
     },
   },
   {
-    id: 'weekly-accumulator',
-    name: 'Weekly Accumulator',
-    description: 'Consistent weekly buying with modest dip enhancement',
-    category: 'balanced',
+    id: "weekly-accumulator",
+    name: "Weekly Accumulator",
+    description: "Consistent weekly buying with modest dip enhancement",
+    category: "balanced",
     isBuiltIn: true,
     parameters: {
       baseBuyAmount: 50,
@@ -92,52 +99,52 @@ const builtInTemplates: PresetTemplate[] = [
   },
 ];
 
-export const usePresetStore = create<PresetState>()
-((set, get) => ({
-      presets: [],
-      templates: builtInTemplates,
-      
-      addPreset: (preset) => {
-        const newPreset: StrategyPreset = {
-          ...preset,
-          id: `preset-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-          createdAt: Date.now(),
-        };
-        
-        set((state) => ({
-          presets: [...state.presets, newPreset],
-        }));
-      },
-      
-      updatePreset: (id, updates) => {
-        set((state) => ({
-          presets: state.presets.map((preset) =>
-            preset.id === id ? { ...preset, ...updates } : preset
-          ),
-        }));
-      },
-      
-      removePreset: (id) => {
-        set((state) => ({
-          presets: state.presets.filter((preset) => preset.id !== id),
-        }));
-      },
-      
-      getPresetById: (id) => {
-        const state = get();
-        return state.presets.find((preset) => preset.id === id);
-      },
-      
-      initializeTemplates: () => {
-        set((state) => ({
-          templates: state.templates.length === 0 ? builtInTemplates : state.templates,
-        }));
-      },
-      
-      getTemplatesByCategory: (category) => {
-        const state = get();
-        return state.templates.filter((template) => 
-          category === 'all' || template.category === category
-        );
-      },
+export const usePresetStore = create<PresetState>()((set, get) => ({
+  presets: [],
+  templates: builtInTemplates,
+
+  addPreset: (preset) => {
+    const newPreset: StrategyPreset = {
+      ...preset,
+      id: `preset-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+      createdAt: Date.now(),
+    };
+
+    set((state) => ({
+      presets: [...state.presets, newPreset],
+    }));
+  },
+
+  updatePreset: (id, updates) => {
+    set((state) => ({
+      presets: state.presets.map((preset) =>
+        preset.id === id ? { ...preset, ...updates } : preset
+      ),
+    }));
+  },
+
+  removePreset: (id) => {
+    set((state) => ({
+      presets: state.presets.filter((preset) => preset.id !== id),
+    }));
+  },
+
+  getPresetById: (id) => {
+    const state = get();
+    return state.presets.find((preset) => preset.id === id);
+  },
+
+  initializeTemplates: () => {
+    set((state) => ({
+      templates:
+        state.templates.length === 0 ? builtInTemplates : state.templates,
+    }));
+  },
+
+  getTemplatesByCategory: (category) => {
+    const state = get();
+    return state.templates.filter(
+      (template) => category === "all" || template.category === category
+    );
+  },
 }));

@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useState } from "react";
-import { oneMonth } from "@/lib/time-constants";
+import { oneMonth } from "@/lib/constants/time-constants";
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();

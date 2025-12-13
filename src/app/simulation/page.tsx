@@ -28,7 +28,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SimulationParams } from "@/types/simulation";
-import { INTERVAL_OPTIONS } from "@/lib/time-constants";
+import { INTERVAL_OPTIONS } from "@/lib/constants/time-constants";
 
 export default function SimulationPage() {
   const {

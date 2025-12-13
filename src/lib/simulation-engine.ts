@@ -1,5 +1,11 @@
-import { PricePoint, Period, SimulationParams, SimulationResult, SimulationOperation } from '@/types/simulation';
-import { oneMonth } from '@/lib/time-constants';
+import {
+  PricePoint,
+  Period,
+  SimulationParams,
+  SimulationResult,
+  SimulationOperation,
+} from "@/types/simulation";
+import { oneMonth } from "@/lib/constants/time-constants";
 
 // Import the existing engine utilities
 function avg(arr: number[]): number {
@@ -8,12 +14,12 @@ function avg(arr: number[]): number {
 
 export function formatTimestamp(timestamp: number): string {
   const d = new Date(timestamp);
-  
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
+
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
   const year = d.getFullYear();
-  const hour = String(d.getHours()).padStart(2, '0');
-  const minute = String(d.getMinutes()).padStart(2, '0');
+  const hour = String(d.getHours()).padStart(2, "0");
+  const minute = String(d.getMinutes()).padStart(2, "0");
 
   return `${month}-${day}-${year} ${hour}:${minute}`;
 }
@@ -69,12 +75,15 @@ export function runSimulation(
     lastBuyTs = p.timestamp;
 
     let fiatToSpend = baseBuyAmount;
-    let operationType: SimulationOperation['type'] = 'NORMAL_BUY';
+    let operationType: SimulationOperation["type"] = "NORMAL_BUY";
 
     // Get average price from lookback window
     const lbStart = p.timestamp - lookBackMs;
-    const lbPrices = all.filter((h) => h.timestamp >= lbStart && h.timestamp <= p.timestamp);
-    const avgPrice = lbPrices.length > 0 ? avg(lbPrices.map((x) => x.price)) : p.price;
+    const lbPrices = all.filter(
+      (h) => h.timestamp >= lbStart && h.timestamp <= p.timestamp
+    );
+    const avgPrice =
+      lbPrices.length > 0 ? avg(lbPrices.map((x) => x.price)) : p.price;
     const deviation = (p.price - avgPrice) / avgPrice;
 
     // == BUY LOGIC ==
@@ -86,11 +95,11 @@ export function runSimulation(
       if (Math.abs(deviation) * 100 > dipThresholdPercent) {
         fiatToSpend += baseBuyAmount * dipExtraMultiple;
       }
-      operationType = 'DIP_BUY';
+      operationType = "DIP_BUY";
     } else if (deviation > 0) {
       // RISE BUY: spend less
       fiatToSpend -= baseBuyAmount * deviation * riseMultiplier;
-      operationType = 'RISE_BUY';
+      operationType = "RISE_BUY";
 
       // Selling logic
       if (fiatToSpend < 0) {
@@ -107,7 +116,7 @@ export function runSimulation(
             fiatSpent: -sellValue,
             assetAcquired: -sellValue / p.price,
             deviation,
-            type: 'SELL',
+            type: "SELL",
           });
 
           continue; // Skip the buy operation below
@@ -167,7 +176,9 @@ export interface OptimizationResult {
   result: SimulationResult;
 }
 
-export function optimizeParameters(config: OptimizationParams): OptimizationResult[] {
+export function optimizeParameters(
+  config: OptimizationParams
+): OptimizationResult[] {
   const results: OptimizationResult[] = [];
 
   for (const buyIntervalMs of config.buyIntervalsMs) {
@@ -179,7 +190,7 @@ export function optimizeParameters(config: OptimizationParams): OptimizationResu
               for (const allowSelling of config.allowSellings) {
                 for (const sellMaximumPortfolioPercent of config.sellMaximumPortfolioPercents) {
                   const params: SimulationParams = {
-                    dataset: 'optimization',
+                    dataset: "optimization",
                     period: config.period,
                     baseBuyAmount: 100,
                     buyIntervalMs,
@@ -204,5 +215,7 @@ export function optimizeParameters(config: OptimizationParams): OptimizationResu
   }
 
   // Sort by profit percentage (descending)
-  return results.sort((a, b) => b.result.profitPercent - a.result.profitPercent);
+  return results.sort(
+    (a, b) => b.result.profitPercent - a.result.profitPercent
+  );
 }

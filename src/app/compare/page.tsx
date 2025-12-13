@@ -1,16 +1,29 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useSimulationStore } from '@/store/simulation';
-import { runSimulation } from '@/lib/simulation-engine';
-import { PriceChart } from '@/components/features/price-chart';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { SimulationParams, SimulationResult } from '@/types/simulation';
-import { oneMonth } from '@/lib/time-constants';
+import { useState } from "react";
+import { useSimulationStore } from "@/store/simulation";
+import { runSimulation } from "@/lib/simulation-engine";
+import { PriceChart } from "@/components/features/price-chart";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { SimulationParams, SimulationResult } from "@/types/simulation";
+import { oneMonth } from "@/lib/constants/time-constants";
+import { getDefaultPeriod } from "@/lib/constants/default-period";
 
 interface ComparisonStrategy {
   id: string;
@@ -21,18 +34,25 @@ interface ComparisonStrategy {
 }
 
 const STRATEGY_COLORS = [
-  '#2563eb', '#dc2626', '#16a34a', '#ca8a04', '#9333ea', '#c2410c'
+  "#2563eb",
+  "#dc2626",
+  "#16a34a",
+  "#ca8a04",
+  "#9333ea",
+  "#c2410c",
 ];
 
 export default function ComparePage() {
   const { datasets } = useSimulationStore();
-  const [selectedDataset, setSelectedDataset] = useState<string>('');
-  const [period, setPeriod] = useState<{ start: number; end: number } | null>(null);
+  const [selectedDataset, setSelectedDataset] = useState<string>("");
+  const [period, setPeriod] = useState<{ start: number; end: number } | null>(
+    getDefaultPeriod()
+  );
   const [strategies, setStrategies] = useState<ComparisonStrategy[]>([]);
-  const [newStrategyName, setNewStrategyName] = useState('');
+  const [newStrategyName, setNewStrategyName] = useState("");
   const [isRunning, setIsRunning] = useState(false);
 
-  const dataset = datasets.find(d => d.id === selectedDataset);
+  const dataset = datasets.find((d) => d.id === selectedDataset);
 
   const addStrategy = () => {
     if (!newStrategyName.trim() || !dataset || !period) return;
@@ -56,20 +76,26 @@ export default function ComparePage() {
       },
     };
 
-    setStrategies(prev => [...prev, newStrategy]);
-    setNewStrategyName('');
+    setStrategies((prev) => [...prev, newStrategy]);
+    setNewStrategyName("");
   };
 
-  const updateStrategy = (strategyId: string, field: keyof SimulationParams, value: any) => {
-    setStrategies(prev => prev.map(strategy => 
-      strategy.id === strategyId 
-        ? { ...strategy, params: { ...strategy.params, [field]: value } }
-        : strategy
-    ));
+  const updateStrategy = (
+    strategyId: string,
+    field: keyof SimulationParams,
+    value: any
+  ) => {
+    setStrategies((prev) =>
+      prev.map((strategy) =>
+        strategy.id === strategyId
+          ? { ...strategy, params: { ...strategy.params, [field]: value } }
+          : strategy
+      )
+    );
   };
 
   const removeStrategy = (strategyId: string) => {
-    setStrategies(prev => prev.filter(s => s.id !== strategyId));
+    setStrategies((prev) => prev.filter((s) => s.id !== strategyId));
   };
 
   const runAllSimulations = async () => {
@@ -78,30 +104,31 @@ export default function ComparePage() {
     setIsRunning(true);
 
     try {
-      const updatedStrategies = strategies.map(strategy => {
+      const updatedStrategies = strategies.map((strategy) => {
         const result = runSimulation(dataset.data, strategy.params);
         return { ...strategy, result };
       });
 
       setStrategies(updatedStrategies);
     } catch (error) {
-      console.error('Comparison error:', error);
-      alert('Error running comparisons');
+      console.error("Comparison error:", error);
+      alert("Error running comparisons");
     } finally {
       setIsRunning(false);
     }
   };
 
   // Prepare chart data with all strategies
-  const chartData = dataset?.data.filter(point => {
-    if (!period) return true;
-    return point.timestamp >= period.start && point.timestamp <= period.end;
-  }) || [];
+  const chartData =
+    dataset?.data.filter((point) => {
+      if (!period) return true;
+      return point.timestamp >= period.start && point.timestamp <= period.end;
+    }) || [];
 
   const allOperations = strategies
-    .filter(s => s.result)
-    .flatMap(strategy => 
-      strategy.result!.operations.map(op => ({
+    .filter((s) => s.result)
+    .flatMap((strategy) =>
+      strategy.result!.operations.map((op) => ({
         ...op,
         strategy: strategy.name,
         color: strategy.color,
@@ -112,19 +139,24 @@ export default function ComparePage() {
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-3xl font-bold mb-6">Strategy Comparison</h1>
-        
+
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Configuration */}
           <div className="lg:col-span-1 space-y-6">
             <Card>
               <CardHeader>
                 <CardTitle>Dataset & Period</CardTitle>
-                <CardDescription>Select data source and time range</CardDescription>
+                <CardDescription>
+                  Select data source and time range
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label>Dataset</Label>
-                  <Select value={selectedDataset} onValueChange={setSelectedDataset}>
+                  <Select
+                    value={selectedDataset}
+                    onValueChange={setSelectedDataset}
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select dataset" />
                     </SelectTrigger>
@@ -144,32 +176,60 @@ export default function ComparePage() {
                       <Label>Start Date</Label>
                       <Input
                         type="date"
-                        value={period?.start ? new Date(period.start).toISOString().split('T')[0] : ''}
+                        value={
+                          period?.start
+                            ? new Date(period.start).toISOString().split("T")[0]
+                            : ""
+                        }
                         onChange={(e) => {
-                          const startTimestamp = new Date(e.target.value).getTime();
-                          setPeriod(prev => ({
+                          const startTimestamp = new Date(
+                            e.target.value
+                          ).getTime();
+                          setPeriod((prev) => ({
                             start: startTimestamp,
-                            end: prev?.end || dataset.metadata.endDate
+                            end: prev?.end || dataset.metadata.endDate,
                           }));
                         }}
-                        min={new Date(dataset.metadata.startDate).toISOString().split('T')[0]}
-                        max={new Date(dataset.metadata.endDate).toISOString().split('T')[0]}
+                        min={
+                          new Date(dataset.metadata.startDate)
+                            .toISOString()
+                            .split("T")[0]
+                        }
+                        max={
+                          new Date(dataset.metadata.endDate)
+                            .toISOString()
+                            .split("T")[0]
+                        }
                       />
                     </div>
                     <div className="space-y-2">
                       <Label>End Date</Label>
                       <Input
                         type="date"
-                        value={period?.end ? new Date(period.end).toISOString().split('T')[0] : ''}
+                        value={
+                          period?.end
+                            ? new Date(period.end).toISOString().split("T")[0]
+                            : ""
+                        }
                         onChange={(e) => {
-                          const endTimestamp = new Date(e.target.value).getTime();
-                          setPeriod(prev => ({
+                          const endTimestamp = new Date(
+                            e.target.value
+                          ).getTime();
+                          setPeriod((prev) => ({
                             start: prev?.start || dataset.metadata.startDate,
-                            end: endTimestamp
+                            end: endTimestamp,
                           }));
                         }}
-                        min={new Date(dataset.metadata.startDate).toISOString().split('T')[0]}
-                        max={new Date(dataset.metadata.endDate).toISOString().split('T')[0]}
+                        min={
+                          new Date(dataset.metadata.startDate)
+                            .toISOString()
+                            .split("T")[0]
+                        }
+                        max={
+                          new Date(dataset.metadata.endDate)
+                            .toISOString()
+                            .split("T")[0]
+                        }
                       />
                     </div>
                   </div>
@@ -180,7 +240,9 @@ export default function ComparePage() {
             <Card>
               <CardHeader>
                 <CardTitle>Add Strategy</CardTitle>
-                <CardDescription>Create new strategy to compare</CardDescription>
+                <CardDescription>
+                  Create new strategy to compare
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
@@ -191,7 +253,7 @@ export default function ComparePage() {
                     placeholder="e.g., Conservative DCA"
                   />
                 </div>
-                <Button 
+                <Button
                   onClick={addStrategy}
                   disabled={!newStrategyName.trim() || !dataset || !period}
                   className="w-full"
@@ -201,12 +263,14 @@ export default function ComparePage() {
               </CardContent>
             </Card>
 
-            <Button 
+            <Button
               onClick={runAllSimulations}
               disabled={isRunning || strategies.length === 0 || !dataset}
               className="w-full"
             >
-              {isRunning ? 'Running...' : `Compare ${strategies.length} Strategies`}
+              {isRunning
+                ? "Running..."
+                : `Compare ${strategies.length} Strategies`}
             </Button>
           </div>
 
@@ -218,7 +282,7 @@ export default function ComparePage() {
                 <CardHeader>
                   <div className="flex justify-between items-start">
                     <div className="flex items-center gap-2">
-                      <div 
+                      <div
                         className="w-4 h-4 rounded"
                         style={{ backgroundColor: strategy.color }}
                       ></div>
@@ -240,7 +304,13 @@ export default function ComparePage() {
                       <Input
                         type="number"
                         value={strategy.params.dipMultiplier}
-                        onChange={(e) => updateStrategy(strategy.id, 'dipMultiplier', Number(e.target.value))}
+                        onChange={(e) =>
+                          updateStrategy(
+                            strategy.id,
+                            "dipMultiplier",
+                            Number(e.target.value)
+                          )
+                        }
                         min="0"
                         step="0.1"
                         className="h-8 text-xs"
@@ -251,7 +321,13 @@ export default function ComparePage() {
                       <Input
                         type="number"
                         value={strategy.params.riseMultiplier}
-                        onChange={(e) => updateStrategy(strategy.id, 'riseMultiplier', Number(e.target.value))}
+                        onChange={(e) =>
+                          updateStrategy(
+                            strategy.id,
+                            "riseMultiplier",
+                            Number(e.target.value)
+                          )
+                        }
                         min="0"
                         step="0.1"
                         className="h-8 text-xs"
@@ -262,35 +338,51 @@ export default function ComparePage() {
                       <Input
                         type="number"
                         value={strategy.params.dipThresholdPercent}
-                        onChange={(e) => updateStrategy(strategy.id, 'dipThresholdPercent', Number(e.target.value))}
+                        onChange={(e) =>
+                          updateStrategy(
+                            strategy.id,
+                            "dipThresholdPercent",
+                            Number(e.target.value)
+                          )
+                        }
                         min="0"
                         className="h-8 text-xs"
                       />
                     </div>
                   </div>
-                  
+
                   {strategy.result && (
                     <div className="mt-4 pt-4 border-t">
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                         <div>
                           <p className="font-medium">Profit %</p>
-                          <p className={`text-lg font-bold ${
-                            strategy.result.profitPercent >= 0 ? 'text-green-600' : 'text-red-600'
-                          }`}>
+                          <p
+                            className={`text-lg font-bold ${
+                              strategy.result.profitPercent >= 0
+                                ? "text-green-600"
+                                : "text-red-600"
+                            }`}
+                          >
                             {strategy.result.profitPercent.toFixed(2)}%
                           </p>
                         </div>
                         <div>
                           <p className="font-medium">Final Value</p>
-                          <p className="text-sm">${strategy.result.finalValue.toFixed(0)}</p>
+                          <p className="text-sm">
+                            ${strategy.result.finalValue.toFixed(0)}
+                          </p>
                         </div>
                         <div>
                           <p className="font-medium">Total Fiat</p>
-                          <p className="text-sm">${strategy.result.totalFiat.toFixed(0)}</p>
+                          <p className="text-sm">
+                            ${strategy.result.totalFiat.toFixed(0)}
+                          </p>
                         </div>
                         <div>
                           <p className="font-medium">Operations</p>
-                          <p className="text-sm">{strategy.result.operations.length}</p>
+                          <p className="text-sm">
+                            {strategy.result.operations.length}
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -300,11 +392,13 @@ export default function ComparePage() {
             ))}
 
             {/* Results Comparison */}
-            {strategies.some(s => s.result) && (
+            {strategies.some((s) => s.result) && (
               <Card>
                 <CardHeader>
                   <CardTitle>Comparison Results</CardTitle>
-                  <CardDescription>Performance comparison across strategies</CardDescription>
+                  <CardDescription>
+                    Performance comparison across strategies
+                  </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="overflow-x-auto">
@@ -320,22 +414,30 @@ export default function ComparePage() {
                       </thead>
                       <tbody>
                         {strategies
-                          .filter(s => s.result)
-                          .sort((a, b) => (b.result?.profitPercent || 0) - (a.result?.profitPercent || 0))
+                          .filter((s) => s.result)
+                          .sort(
+                            (a, b) =>
+                              (b.result?.profitPercent || 0) -
+                              (a.result?.profitPercent || 0)
+                          )
                           .map((strategy) => (
                             <tr key={strategy.id} className="border-b">
                               <td className="p-2">
                                 <div className="flex items-center gap-2">
-                                  <div 
+                                  <div
                                     className="w-3 h-3 rounded"
                                     style={{ backgroundColor: strategy.color }}
                                   ></div>
                                   {strategy.name}
                                 </div>
                               </td>
-                              <td className={`p-2 text-right font-semibold ${
-                                (strategy.result?.profitPercent || 0) >= 0 ? 'text-green-600' : 'text-red-600'
-                              }`}>
+                              <td
+                                className={`p-2 text-right font-semibold ${
+                                  (strategy.result?.profitPercent || 0) >= 0
+                                    ? "text-green-600"
+                                    : "text-red-600"
+                                }`}
+                              >
                                 {strategy.result?.profitPercent.toFixed(2)}%
                               </td>
                               <td className="p-2 text-right">
@@ -357,15 +459,17 @@ export default function ComparePage() {
             )}
 
             {/* Chart */}
-            {chartData.length > 0 && strategies.some(s => s.result) && (
+            {chartData.length > 0 && strategies.some((s) => s.result) && (
               <Card>
                 <CardHeader>
                   <CardTitle>Price Chart with Operations</CardTitle>
-                  <CardDescription>All strategy operations overlaid on price data</CardDescription>
+                  <CardDescription>
+                    All strategy operations overlaid on price data
+                  </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <PriceChart 
-                    data={chartData} 
+                  <PriceChart
+                    data={chartData}
                     operations={allOperations as any}
                   />
                 </CardContent>
@@ -375,7 +479,9 @@ export default function ComparePage() {
             {strategies.length === 0 && (
               <Card>
                 <CardContent className="py-8 text-center">
-                  <p className="text-muted-foreground">Add strategies to start comparison</p>
+                  <p className="text-muted-foreground">
+                    Add strategies to start comparison
+                  </p>
                 </CardContent>
               </Card>
             )}
