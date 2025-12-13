@@ -321,7 +321,7 @@ export default function SettingsPage() {
         {/* Application Info */}
         <Card className="mt-8">
           <CardHeader>
-            <CardTitle>About Vibe Chart</CardTitle>
+            <CardTitle>About Vibe Investments</CardTitle>
             <CardDescription>
               DCA Strategy Simulator Application
             </CardDescription>

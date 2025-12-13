@@ -1,4 +1,4 @@
-# Vibe Chart - DCA Strategy Simulator
+# Vibe Investments - DCA Strategy Simulator
 
 A modern web application for simulating and optimizing Dollar Cost Averaging (DCA) strategies with historical data.
 

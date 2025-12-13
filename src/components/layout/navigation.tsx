@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useTheme } from '@/components/providers/theme-provider';
-import { Button } from '@/components/ui/button';
-import { Moon, Sun, Menu, X } from 'lucide-react';
-import { useState } from 'react';
-import { cn } from '@/lib/utils';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTheme } from "@/components/providers/theme-provider";
+import { Button } from "@/components/ui/button";
+import { Moon, Sun, Menu, X } from "lucide-react";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
 
 const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'Datasets', href: '/datasets' },
-  { name: 'Simulation', href: '/simulation' },
-  { name: 'Optimization', href: '/optimization' },
-  { name: 'Compare', href: '/compare' },
-  { name: 'Visualizer', href: '/visualizer' },
-  { name: 'Settings', href: '/settings' },
+  { name: "Home", href: "/" },
+  { name: "Datasets", href: "/datasets" },
+  { name: "Simulation", href: "/simulation" },
+  { name: "Optimization", href: "/optimization" },
+  { name: "Compare", href: "/compare" },
+  { name: "Visualizer", href: "/visualizer" },
+  { name: "Settings", href: "/settings" },
 ];
 
 export function Navigation() {
@@ -30,7 +30,7 @@ export function Navigation() {
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
             <div className="h-8 w-8 rounded bg-primary"></div>
-            <span className="font-bold text-xl">Vibe Chart</span>
+            <span className="font-bold text-xl">Vibe Investments</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -40,10 +40,10 @@ export function Navigation() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'text-sm font-medium transition-colors hover:text-primary',
+                  "text-sm font-medium transition-colors hover:text-primary",
                   pathname === item.href
-                    ? 'text-foreground'
-                    : 'text-muted-foreground'
+                    ? "text-foreground"
+                    : "text-muted-foreground"
                 )}
               >
                 {item.name}
@@ -89,10 +89,10 @@ export function Navigation() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'block px-3 py-2 text-sm font-medium transition-colors hover:text-primary',
+                    "block px-3 py-2 text-sm font-medium transition-colors hover:text-primary",
                     pathname === item.href
-                      ? 'text-foreground bg-muted'
-                      : 'text-muted-foreground'
+                      ? "text-foreground bg-muted"
+                      : "text-muted-foreground"
                   )}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
